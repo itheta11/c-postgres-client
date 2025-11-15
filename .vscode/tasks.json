@@ -1,0 +1,42 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build",
+            "type": "shell",
+            "command": "clang",
+            "args": [
+                "-g",
+                "-Wall",
+                "-Wextra",
+                "-Iinclude",
+                "src/*.c",
+                "-o",
+                "build/main"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": ["$gcc"],
+            "detail": "Compile all C files with debug info"
+        },
+        {
+            "label": "create build dir",
+            "type": "shell",
+            "command": "mkdir",
+            "args": ["-p", "build"],
+            "detail": "Create build directory if it doesn't exist"
+        },
+        {
+            "label": "build with dir creation",
+            "dependsOrder": "sequence",
+            "dependsOn": ["create build dir", "build"],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "Create build directory and compile"
+        }
+    ]
+}
